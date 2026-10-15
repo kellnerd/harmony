@@ -279,7 +279,7 @@ export class iTunesReleaseLookup extends ReleaseApiLookup<iTunesProvider, Releas
 
 	private processImage(url: string, types?: ArtworkType[]): Artwork {
 		return {
-			url: getSourceImage(url).href,
+			url: url.replace('100x100bb.jpg', '10000x0w-999.png'),
 			thumbUrl: url.replace('100x100bb', '250x250bb'),
 			types,
 		};
@@ -315,7 +315,7 @@ export class iTunesReleaseLookup extends ReleaseApiLookup<iTunesProvider, Releas
 	}
 }
 
-/** Transform Apple image URL to point to the source image in its original resolution. */
+/** @deprecated (BROKEN) Transform Apple image URL to point to the source image in its original resolution. */
 export function getSourceImage(url: string) {
 	const imageUrl = new URL(url);
 	imageUrl.hostname = 'a1.mzstatic.com';
