@@ -172,13 +172,13 @@ export class MoraReleaseLookup extends ReleaseLookup<MoraProvider, PackageMeta> 
 		const label = { name: albumPage.labelcompanyname };
 		const tracklist = albumPage.trackList.map(this.convertRawTrack.bind(this));
 
-		// `distPartNo` *might* contain the GTIN, but will oftentimes contain either label-specific catalog numbers, or
-		// some package-specific code for mora (e.g. <package number>_F for FLAC releases)
-		let gtin = isValidGTIN(albumPage.distPartNo) ? albumPage.distPartNo : undefined;
+		// If we're lucky, the GTIN might be in `cdPartNo`. In testing, the field seems to be `null` most of the time.
+		let gtin = albumPage.cdPartNo && isValidGTIN(albumPage.cdPartNo) ? albumPage.cdPartNo : undefined;
 		if (!gtin) {
-			// If we're lucky, the GTIN might be in `cdPartNo`. In testing, the field seems to be `null` most of the time.
-			if (albumPage.cdPartNo && isValidGTIN(albumPage.cdPartNo)) {
-				gtin = albumPage.cdPartNo;
+			// `distPartNo` *might* contain the GTIN, but will oftentimes contain either label-specific catalog numbers, or
+			// some package-specific code for mora (e.g. <package number>_F for FLAC releases)
+			if (isValidGTIN(albumPage.distPartNo)) {
+				gtin = albumPage.distPartNo;
 			} else {
 				this.addMessage('Failed to determine GTIN', 'warning');
 			}
