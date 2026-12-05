@@ -1,5 +1,6 @@
 import { normalizeReleaseISRCs } from '@/harmonizer/isrc.ts';
 import { detectLanguageAndScript } from '@/harmonizer/language_script.ts';
+import { checkTitleCapitalization } from '@/harmonizer/title_case.ts';
 import { MergeOptions, mergeRelease } from '@/harmonizer/merge.ts';
 import { cleanupBogusReleaseLabels } from '@/harmonizer/release_label.ts';
 import { defaultProviderPreferences, providers } from '@/providers/mod.ts';
@@ -304,6 +305,7 @@ export class CombinedReleaseLookup {
 
 		// Provider-independent post-processing of the merged release.
 		detectLanguageAndScript(release);
+		checkTitleCapitalization(release);
 		normalizeReleaseISRCs(release);
 		if (release.labels) {
 			cleanupBogusReleaseLabels(release.labels);
