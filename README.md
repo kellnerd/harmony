@@ -95,3 +95,7 @@ This allows edit notes to contain permalinks which encode a timestamp and the ne
 Your contributions are welcome, be it code, documentation or feedback.
 
 If you want to contribute, please have a look at the hints in the [contribution guidelines](CONTRIBUTING.md).
+
+## Third-Party Notices
+
+This application uses Discogs’ API but is not affiliated with, sponsored or endorsed by Discogs. ‘Discogs’ is a trademark of Zink Media, LLC.
