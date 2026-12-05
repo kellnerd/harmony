@@ -69,7 +69,7 @@ export default class DiscogsProvider extends MetadataApiProvider {
 			'User-Agent': userAgent,
 		});
 		if (isAuthenticated) {
-			this.requestHeaders.set('Authentication', `Discogs key=${discogsKey}, secret=${discogsSecret}`);
+			this.requestHeaders.set('Authorization', `Discogs key=${discogsKey}, secret=${discogsSecret}`);
 		}
 	}
 
