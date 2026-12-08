@@ -116,6 +116,11 @@ export default function About() {
 					URL Pattern API
 				</a>
 			</p>
+			<h2>Third-Party Notices</h2>
+			<p>
+				This application uses Discogs’ API but is not affiliated with, sponsored or endorsed by Discogs. ‘Discogs’ is a
+				trademark of Zink Media, LLC.
+			</p>
 		</main>
 	);
 }

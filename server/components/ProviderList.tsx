@@ -15,6 +15,14 @@ export function ProviderList({ providers }: { providers: ProviderInfo[] }) {
 						<span class='label ml-2'>Cached: {formatTimestampAsISOString(provider.cacheTime)}</span>
 					)}
 					{provider.processingTime && <span class='label ml-2'>{provider.processingTime.toFixed(0)} ms</span>}
+					{provider.name === 'Discogs' && (
+						// Required by the Discogs API Terms of Use: "Data provided by Discogs." with a (followed) link
+						// to the discogs.com page that includes the data.
+						// https://support.discogs.com/hc/en-us/articles/360009334593-API-Terms-of-Use
+						<span class='ml-2'>
+							<a href={provider.url}>Data provided by Discogs.</a>
+						</span>
+					)}
 				</li>
 			))}
 		</ul>
