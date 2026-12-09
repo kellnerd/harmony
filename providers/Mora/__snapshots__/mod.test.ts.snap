@@ -688,6 +688,160 @@ snapshot[`Mora provider > release lookup > release with GTIN in cdPartNo 1`] = `
 }
 `;
 
+snapshot[`Mora provider > release lookup > release with valid GTIN in cdPartNo and distNo 1`] = `
+{
+  artists: [
+    {
+      creditedName: "いとうかなこ",
+      externalIds: [
+        {
+          id: "202388",
+          provider: "mora",
+          type: "artist",
+        },
+      ],
+      name: "いとうかなこ",
+    },
+  ],
+  availableIn: [
+    "JP",
+  ],
+  copyright: "(P)2011 Frontier Works/5pb.",
+  externalLinks: [
+    {
+      types: [
+        "paid download",
+      ],
+      url: "https://mora.jp/package/43000035/4562207978033/",
+    },
+  ],
+  gtin: "4562207978033",
+  images: [
+    {
+      types: [
+        "front",
+      ],
+      url: "https://cf.mora.jp/contents/package/0000/00000013/0042/078/480/0042078480.200.jpg",
+    },
+  ],
+  info: {
+    messages: [],
+    providers: [
+      {
+        apiUrl: "https://cf.mora.jp/contents/package/0000/00000013/0042/078/480/packageMeta.json",
+        id: "43000035/4562207978033",
+        internalName: "mora",
+        lookup: {
+          method: "id",
+          value: "43000035/4562207978033",
+        },
+        name: "mora",
+        url: "https://mora.jp/package/43000035/4562207978033/",
+      },
+    ],
+  },
+  labels: [
+    {
+      name: "Frontier Works",
+    },
+  ],
+  media: [
+    {
+      format: "Digital Media",
+      tracklist: [
+        {
+          artists: [
+            {
+              creditedName: "いとうかなこ",
+              externalIds: [
+                {
+                  id: "202388",
+                  provider: "mora",
+                  type: "artist",
+                },
+              ],
+              name: "いとうかなこ",
+            },
+          ],
+          length: 256000,
+          number: 1,
+          title: "Hacking to the Gate",
+          type: "audio",
+        },
+        {
+          artists: [
+            {
+              creditedName: "いとうかなこ",
+              externalIds: [
+                {
+                  id: "202388",
+                  provider: "mora",
+                  type: "artist",
+                },
+              ],
+              name: "いとうかなこ",
+            },
+          ],
+          length: 314000,
+          number: 2,
+          title: "リライアンス",
+          type: "audio",
+        },
+        {
+          artists: [
+            {
+              creditedName: "いとうかなこ",
+              externalIds: [
+                {
+                  id: "202388",
+                  provider: "mora",
+                  type: "artist",
+                },
+              ],
+              name: "いとうかなこ",
+            },
+          ],
+          length: 255000,
+          number: 3,
+          title: "Hacking to the Gate (Off Vocal)",
+          type: "audio",
+        },
+        {
+          artists: [
+            {
+              creditedName: "いとうかなこ",
+              externalIds: [
+                {
+                  id: "202388",
+                  provider: "mora",
+                  type: "artist",
+                },
+              ],
+              name: "いとうかなこ",
+            },
+          ],
+          length: 311000,
+          number: 4,
+          title: "リライアンス (Off Vocal)",
+          type: "audio",
+        },
+      ],
+    },
+  ],
+  packaging: "None",
+  releaseDate: {
+    date: {
+      day: 22,
+      month: 10,
+      year: 2025,
+    },
+    quality: "assumed-valid",
+  },
+  status: "Official",
+  title: "TVアニメ『シュタインズ・ゲート』OPテーママキシシングル「Hacking to the Gate」",
+}
+`;
+
 snapshot[`Mora provider > release lookup > video release 1`] = `
 {
   artists: [

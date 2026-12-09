@@ -42,6 +42,14 @@ describe('Mora provider', () => {
 				assertEquals(release.gtin, '198704758065');
 			},
 		}, {
+			// https://github.com/kellnerd/harmony/issues/287
+			description: 'release with valid GTIN in cdPartNo and distNo',
+			release: '43000035/4562207978033',
+			assert: async (release, ctx) => {
+				await assertSnapshot(ctx, release);
+				assertEquals(release.gtin, '4562207978033');
+			},
+		}, {
 			description: 'video release',
 			release: '43000006/00199957093194',
 			assert: async (release, ctx) => {
