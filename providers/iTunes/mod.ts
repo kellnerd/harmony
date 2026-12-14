@@ -3,6 +3,7 @@ import { type ApiQueryOptions, type CacheEntry, MetadataApiProvider, ReleaseApiL
 import { DurationPrecision, FeatureQuality, FeatureQualityMap } from '@/providers/features.ts';
 import { fillMediumsTracklistGaps } from '@/harmonizer/tracklist_gap.ts';
 import { parseISODateTime, PartialDate } from '@/utils/date.ts';
+import { ProviderError, ResponseError } from '@/utils/errors.ts';
 import { isEqualGTIN, isValidGTIN } from '@/utils/gtin.ts';
 
 import type { Collection, Kind, ReleaseResult, Track } from './api_types.ts';
@@ -129,6 +130,20 @@ export class iTunesReleaseLookup extends ReleaseApiLookup<iTunesProvider, Releas
 				const gtin = this.extractGTINFromUrl(candidate.artworkUrl100);
 				return gtin ? isEqualGTIN(gtin, lookupGtin) : false;
 			}) ?? collection;
+		}
+		if (!collection) {
+			// Looking up the ID of a track (which is sometimes used in album URLs) returns only that track.
+			const track = data.results.find((result) => 'collectionViewUrl' in result);
+			if (this.lookup.method === 'id' && track) {
+				const releaseUrl = this.cleanViewUrl(track.collectionViewUrl);
+				throw new ProviderError(
+					this.provider.name,
+					`ID ${this.lookup.value} belongs to a track, try its release ${releaseUrl} ([lookup](?url=${
+						encodeURIComponent(releaseUrl.href)
+					})) instead`,
+				);
+			}
+			throw new ResponseError(this.provider.name, 'API returned no releases', this.constructReleaseApiUrl());
 		}
 		this.entity = {
 			id: collection.collectionId.toString(),

@@ -2,7 +2,9 @@ import { describeProvider, makeProviderOptions } from '@/providers/test_spec.ts'
 import { stubProviderLookups } from '@/providers/test_stubs.ts';
 import { assert } from 'std/assert/assert.ts';
 import { assertEquals } from 'std/assert/assert_equals.ts';
-import { afterAll, describe } from '@std/testing/bdd';
+import { assertRejects } from 'std/assert/assert_rejects.ts';
+import { ProviderError } from '@/utils/errors.ts';
+import { afterAll, describe, it } from '@std/testing/bdd';
 import { assertSnapshot } from '@std/testing/snapshot';
 
 import iTunesProvider from './mod.ts';
@@ -105,6 +107,14 @@ describe('iTunes provider', () => {
 				);
 			},
 		}],
+	});
+
+	it('suggests the release if an album URL contains a track ID', async () => {
+		await assertRejects(
+			() => itunes.getRelease(new URL('https://music.apple.com/us/album/1716087475')),
+			ProviderError,
+			'ID 1716087475 belongs to a track, try its release https://music.apple.com/us/album/1716087250 ',
+		);
 	});
 
 	afterAll(() => {
