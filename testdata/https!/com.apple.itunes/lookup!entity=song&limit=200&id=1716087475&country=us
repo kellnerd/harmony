@@ -1,0 +1,11 @@
+
+
+
+{
+ "resultCount":1,
+ "results": [
+{"wrapperType":"track", "kind":"song", "artistId":1660820757, "collectionId":1716087250, "trackId":1716087475, "artistName":"Рузкий Стиль", "collectionName":"Ансамбль \"Поликарбонат\"", "trackName":"Аутро", "collectionCensoredName":"Ансамбль \"Поликарбонат\"", "trackCensoredName":"Аутро", "artistViewUrl":"https://music.apple.com/us/artist/%D1%80%D1%83%D0%B7%D0%BA%D0%B8%D0%B9-%D1%81%D1%82%D0%B8%D0%BB%D1%8C/1660820757?uo=4", "collectionViewUrl":"https://music.apple.com/us/album/%D0%B0%D1%83%D1%82%D1%80%D0%BE/1716087250?i=1716087475&uo=4", "trackViewUrl":"https://music.apple.com/us/album/%D0%B0%D1%83%D1%82%D1%80%D0%BE/1716087250?i=1716087475&uo=4", 
+"previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/20/f8/41/20f84113-020b-f67c-5d5e-6bf38f01ddb7/mzaf_18309442468231456840.plus.aac.p.m4a", "artworkUrl30":"https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/d3/41/11/d34111c8-2b91-3d68-b9b4-82be1883a27a/5063316522395.jpg/30x30bb.jpg", "artworkUrl60":"https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/d3/41/11/d34111c8-2b91-3d68-b9b4-82be1883a27a/5063316522395.jpg/60x60bb.jpg", "artworkUrl100":"https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/d3/41/11/d34111c8-2b91-3d68-b9b4-82be1883a27a/5063316522395.jpg/100x100bb.jpg", "collectionPrice":9.99, "trackPrice":0.99, "releaseDate":"2023-11-10T12:00:00Z", "collectionExplicitness":"explicit", "trackExplicitness":"explicit", "discCount":1, "discNumber":1, "trackCount":13, "trackNumber":13, "trackTimeMillis":161673, "country":"USA", "currency":"USD", "primaryGenreName":"Hip-Hop/Rap", "contentAdvisoryRating":"Explicit", "isStreamable":true}]
+}
+
+
