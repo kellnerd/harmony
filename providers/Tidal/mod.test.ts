@@ -28,6 +28,10 @@ describe('Tidal provider', () => {
 			id: { type: 'album', id: '357676034' },
 			isCanonical: true,
 		}, {
+			description: 'release page with slug',
+			url: new URL('https://tidal.com/album/love/61818737'),
+			id: { type: 'album', id: '61818737', slug: 'love' },
+		}, {
 			description: 'release /browse page',
 			url: new URL('https://tidal.com/browse/album/130201923'),
 			id: { type: 'album', id: '130201923' },
@@ -40,10 +44,18 @@ describe('Tidal provider', () => {
 			url: new URL('https://listen.tidal.com/album/301366648/track/301366649'),
 			id: { type: 'album', id: '301366648' },
 		}, {
+			description: 'release page with slug and /track suffix',
+			url: new URL('https://tidal.com/album/die-with-a-smile/381265361/track/381265362'),
+			id: { type: 'album', id: '381265361', slug: 'die-with-a-smile' },
+		}, {
 			description: 'artist page',
 			url: new URL('https://tidal.com/artist/80'),
 			id: { type: 'artist', id: '80' },
 			isCanonical: true,
+		}, {
+			description: 'artist page with slug',
+			url: new URL('https://tidal.com/artist/taylor-swift/3557299'),
+			id: { type: 'artist', id: '3557299', slug: 'taylor-swift' },
 		}, {
 			description: 'artist /browse page',
 			url: new URL('https://tidal.com/browse/artist/3557299'),
@@ -58,6 +70,10 @@ describe('Tidal provider', () => {
 			id: { type: 'track', id: '196091131' },
 			isCanonical: true,
 		}, {
+			description: 'track page with slug',
+			url: new URL('https://tidal.com/track/die-with-a-smile/381265362'),
+			id: { type: 'track', id: '381265362', slug: 'die-with-a-smile' },
+		}, {
 			description: 'track /browse page',
 			url: new URL('https://tidal.com/browse/track/11343638'),
 			id: { type: 'track', id: '11343638' },
@@ -67,6 +83,15 @@ describe('Tidal provider', () => {
 			id: { type: 'video', id: '358461354' },
 			serializedId: 'video/358461354',
 			isCanonical: true,
+		}, {
+			description: 'video page with slug',
+			url: new URL('https://tidal.com/video/young-forever-live/130201941'),
+			id: { type: 'video', id: '130201941', slug: 'young-forever-live' },
+			serializedId: 'video/130201941',
+		}, {
+			description: 'release page without ID',
+			url: new URL('https://tidal.com/album/love'),
+			id: undefined,
 		}],
 		invalidIds: ['text'],
 		releaseLookup: [{
