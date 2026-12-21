@@ -50,7 +50,7 @@ export default class TidalProvider extends MetadataApiProvider {
 
 	readonly supportedUrls = new URLPattern({
 		hostname: '{(www|listen).}?tidal.com',
-		pathname: String.raw`{/browse}?/:type(album|artist|track|video)/:id(\d+){/*}?`,
+		pathname: String.raw`{/browse}?/:type(album|artist|track|video)/:slug?/:id(\d+){/*}?`,
 	});
 
 	override readonly categories = new Set<ProviderCategory>(['digital']);
