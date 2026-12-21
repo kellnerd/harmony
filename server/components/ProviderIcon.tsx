@@ -8,6 +8,7 @@ const providerIconMap: Record<string, string> = {
 	bugs: 'brand-bugs',
 	deezer: 'brand-deezer',
 	discogs: 'brand-discogs',
+	flo: 'brand-flo',
 	itunes: 'brand-apple',
 	melon: 'brand-melon',
 	musicbrainz: 'brand-metabrainz',

@@ -1,0 +1,827 @@
+export const snapshot = {};
+
+snapshot[`FLO provider > release lookup > single album 1`] = `
+{
+  artists: [
+    {
+      creditedName: "아일릿(ILLIT)",
+      externalIds: [
+        {
+          id: "409158025",
+          provider: "flo",
+          type: "artist",
+        },
+      ],
+      name: "아일릿(ILLIT)",
+    },
+  ],
+  availableIn: [
+    "KR",
+  ],
+  copyright: "Ⓟ 2025 Belift Lab Inc.
+Ⓒ 2025 Belift Lab Inc.",
+  excludedFrom: [],
+  externalLinks: [
+    {
+      types: [
+        "paid streaming",
+      ],
+      url: "https://www.music-flo.com/detail/album/446175128/albumtrack",
+    },
+  ],
+  images: [
+    {
+      thumbUrl: "https://cdn.music-flo.com/image/v2/album/128/175/46/04/446175128_1879f01e1632cc23_s.jpg?1763704742668/dims/resize/500x500/quality/90",
+      types: [
+        "front",
+      ],
+      url: "https://cdn.music-flo.com/image/v2/album/128/175/46/04/446175128_1879f01e1632cc23_s.jpg",
+    },
+  ],
+  info: {
+    messages: [],
+    providers: [
+      {
+        apiUrl: "https://www.music-flo.com/api/meta/v1/album/446175128",
+        id: "446175128",
+        internalName: "flo",
+        lookup: {
+          method: "id",
+          value: "446175128",
+        },
+        name: "FLO",
+        url: "https://www.music-flo.com/detail/album/446175128/albumtrack",
+      },
+    ],
+  },
+  labels: [
+    {
+      name: "빌리프랩",
+    },
+  ],
+  media: [
+    {
+      format: "Digital Media",
+      number: 1,
+      tracklist: [
+        {
+          artists: [
+            {
+              creditedName: "아일릿(ILLIT)",
+              externalIds: [
+                {
+                  id: "409158025",
+                  provider: "flo",
+                  type: "artist",
+                },
+              ],
+              name: "아일릿(ILLIT)",
+            },
+          ],
+          length: 132000,
+          number: 1,
+          recording: {
+            externalIds: [
+              {
+                id: "563179999",
+                provider: "flo",
+                type: "track",
+              },
+            ],
+          },
+          title: "NOT CUTE ANYMORE",
+        },
+        {
+          artists: [
+            {
+              creditedName: "아일릿(ILLIT)",
+              externalIds: [
+                {
+                  id: "409158025",
+                  provider: "flo",
+                  type: "artist",
+                },
+              ],
+              name: "아일릿(ILLIT)",
+            },
+          ],
+          length: 154000,
+          number: 2,
+          recording: {
+            externalIds: [
+              {
+                id: "563180000",
+                provider: "flo",
+                type: "track",
+              },
+            ],
+          },
+          title: "NOT ME",
+        },
+      ],
+    },
+  ],
+  packaging: "None",
+  releaseDate: {
+    date: {
+      day: 24,
+      month: 11,
+      year: 2025,
+    },
+    quality: "assumed-valid",
+  },
+  status: "Official",
+  title: "NOT CUTE ANYMORE",
+  types: [
+    "Single",
+  ],
+}
+`;
+
+snapshot[`FLO provider > release lookup > multi-disc album 1`] = `
+{
+  artists: [
+    {
+      creditedName: "백예린 (Yerin Baek)",
+      externalIds: [
+        {
+          id: "80137177",
+          provider: "flo",
+          type: "artist",
+        },
+      ],
+      name: "백예린 (Yerin Baek)",
+    },
+  ],
+  availableIn: [
+    "KR",
+  ],
+  copyright: undefined,
+  excludedFrom: [],
+  externalLinks: [
+    {
+      types: [
+        "paid streaming",
+      ],
+      url: "https://www.music-flo.com/detail/album/404286014/albumtrack",
+    },
+  ],
+  images: [
+    {
+      thumbUrl: "https://cdn.music-flo.com/image/album/014/286/04/04/404286014_5def1e96.jpg?1575952023571/dims/resize/500x500/quality/90",
+      types: [
+        "front",
+      ],
+      url: "https://cdn.music-flo.com/image/album/014/286/04/04/404286014_5def1e96.jpg",
+    },
+  ],
+  info: {
+    messages: [],
+    providers: [
+      {
+        apiUrl: "https://www.music-flo.com/api/meta/v1/album/404286014",
+        id: "404286014",
+        internalName: "flo",
+        lookup: {
+          method: "id",
+          value: "404286014",
+        },
+        name: "FLO",
+        url: "https://www.music-flo.com/detail/album/404286014/albumtrack",
+      },
+    ],
+  },
+  labels: [
+    {
+      name: "블루바이닐",
+    },
+  ],
+  media: [
+    {
+      format: "Digital Media",
+      number: 1,
+      tracklist: [
+        {
+          artists: [
+            {
+              creditedName: "백예린 (Yerin Baek)",
+              externalIds: [
+                {
+                  id: "80137177",
+                  provider: "flo",
+                  type: "artist",
+                },
+              ],
+              name: "백예린 (Yerin Baek)",
+            },
+          ],
+          length: 102000,
+          number: 1,
+          recording: {
+            externalIds: [
+              {
+                id: "433739597",
+                provider: "flo",
+                type: "track",
+              },
+            ],
+          },
+          title: "Intro",
+        },
+        {
+          artists: [
+            {
+              creditedName: "백예린 (Yerin Baek)",
+              externalIds: [
+                {
+                  id: "80137177",
+                  provider: "flo",
+                  type: "artist",
+                },
+              ],
+              name: "백예린 (Yerin Baek)",
+            },
+          ],
+          length: 208000,
+          number: 2,
+          recording: {
+            externalIds: [
+              {
+                id: "433739598",
+                provider: "flo",
+                type: "track",
+              },
+            ],
+          },
+          title: "Rest",
+        },
+        {
+          artists: [
+            {
+              creditedName: "백예린 (Yerin Baek)",
+              externalIds: [
+                {
+                  id: "80137177",
+                  provider: "flo",
+                  type: "artist",
+                },
+              ],
+              name: "백예린 (Yerin Baek)",
+            },
+          ],
+          length: 271000,
+          number: 3,
+          recording: {
+            externalIds: [
+              {
+                id: "433739599",
+                provider: "flo",
+                type: "track",
+              },
+            ],
+          },
+          title: "Popo (How deep is our love?)",
+        },
+        {
+          artists: [
+            {
+              creditedName: "백예린 (Yerin Baek)",
+              externalIds: [
+                {
+                  id: "80137177",
+                  provider: "flo",
+                  type: "artist",
+                },
+              ],
+              name: "백예린 (Yerin Baek)",
+            },
+          ],
+          length: 133000,
+          number: 4,
+          recording: {
+            externalIds: [
+              {
+                id: "433739600",
+                provider: "flo",
+                type: "track",
+              },
+            ],
+          },
+          title: "can i b u",
+        },
+        {
+          artists: [
+            {
+              creditedName: "백예린 (Yerin Baek)",
+              externalIds: [
+                {
+                  id: "80137177",
+                  provider: "flo",
+                  type: "artist",
+                },
+              ],
+              name: "백예린 (Yerin Baek)",
+            },
+          ],
+          length: 181000,
+          number: 5,
+          recording: {
+            externalIds: [
+              {
+                id: "433739601",
+                provider: "flo",
+                type: "track",
+              },
+            ],
+          },
+          title: "Meant to be",
+        },
+        {
+          artists: [
+            {
+              creditedName: "백예린 (Yerin Baek)",
+              externalIds: [
+                {
+                  id: "80137177",
+                  provider: "flo",
+                  type: "artist",
+                },
+              ],
+              name: "백예린 (Yerin Baek)",
+            },
+          ],
+          length: 216000,
+          number: 6,
+          recording: {
+            externalIds: [
+              {
+                id: "433739602",
+                provider: "flo",
+                type: "track",
+              },
+            ],
+          },
+          title: "Mr.gloomy",
+        },
+        {
+          artists: [
+            {
+              creditedName: "백예린 (Yerin Baek)",
+              externalIds: [
+                {
+                  id: "80137177",
+                  provider: "flo",
+                  type: "artist",
+                },
+              ],
+              name: "백예린 (Yerin Baek)",
+            },
+          ],
+          length: 274000,
+          number: 7,
+          recording: {
+            externalIds: [
+              {
+                id: "433739603",
+                provider: "flo",
+                type: "track",
+              },
+            ],
+          },
+          title: "lovelovelove",
+        },
+        {
+          artists: [
+            {
+              creditedName: "백예린 (Yerin Baek)",
+              externalIds: [
+                {
+                  id: "80137177",
+                  provider: "flo",
+                  type: "artist",
+                },
+              ],
+              name: "백예린 (Yerin Baek)",
+            },
+          ],
+          length: 237000,
+          number: 8,
+          recording: {
+            externalIds: [
+              {
+                id: "433739604",
+                provider: "flo",
+                type: "track",
+              },
+            ],
+          },
+          title: "Bunny",
+        },
+        {
+          artists: [
+            {
+              creditedName: "백예린 (Yerin Baek)",
+              externalIds: [
+                {
+                  id: "80137177",
+                  provider: "flo",
+                  type: "artist",
+                },
+              ],
+              name: "백예린 (Yerin Baek)",
+            },
+          ],
+          length: 238000,
+          number: 9,
+          recording: {
+            externalIds: [
+              {
+                id: "433739605",
+                provider: "flo",
+                type: "track",
+              },
+            ],
+          },
+          title: "0310",
+        },
+      ],
+    },
+    {
+      format: "Digital Media",
+      number: 2,
+      tracklist: [
+        {
+          artists: [
+            {
+              creditedName: "백예린 (Yerin Baek)",
+              externalIds: [
+                {
+                  id: "80137177",
+                  provider: "flo",
+                  type: "artist",
+                },
+              ],
+              name: "백예린 (Yerin Baek)",
+            },
+          ],
+          length: 98000,
+          number: 1,
+          recording: {
+            externalIds: [
+              {
+                id: "433739606",
+                provider: "flo",
+                type: "track",
+              },
+            ],
+          },
+          title: "Berlin",
+        },
+        {
+          artists: [
+            {
+              creditedName: "백예린 (Yerin Baek)",
+              externalIds: [
+                {
+                  id: "80137177",
+                  provider: "flo",
+                  type: "artist",
+                },
+              ],
+              name: "백예린 (Yerin Baek)",
+            },
+          ],
+          length: 229000,
+          number: 2,
+          recording: {
+            externalIds: [
+              {
+                id: "433739607",
+                provider: "flo",
+                type: "track",
+              },
+            ],
+          },
+          title: "Datoom",
+        },
+        {
+          artists: [
+            {
+              creditedName: "백예린 (Yerin Baek)",
+              externalIds: [
+                {
+                  id: "80137177",
+                  provider: "flo",
+                  type: "artist",
+                },
+              ],
+              name: "백예린 (Yerin Baek)",
+            },
+          ],
+          length: 229000,
+          number: 3,
+          recording: {
+            externalIds: [
+              {
+                id: "433739608",
+                provider: "flo",
+                type: "track",
+              },
+            ],
+          },
+          title: "Not a girl",
+        },
+        {
+          artists: [
+            {
+              creditedName: "백예린 (Yerin Baek)",
+              externalIds: [
+                {
+                  id: "80137177",
+                  provider: "flo",
+                  type: "artist",
+                },
+              ],
+              name: "백예린 (Yerin Baek)",
+            },
+          ],
+          length: 215000,
+          number: 4,
+          recording: {
+            externalIds: [
+              {
+                id: "433739609",
+                provider: "flo",
+                type: "track",
+              },
+            ],
+          },
+          title: "Newsong2",
+        },
+        {
+          artists: [
+            {
+              creditedName: "백예린 (Yerin Baek)",
+              externalIds: [
+                {
+                  id: "80137177",
+                  provider: "flo",
+                  type: "artist",
+                },
+              ],
+              name: "백예린 (Yerin Baek)",
+            },
+          ],
+          length: 141000,
+          number: 5,
+          recording: {
+            externalIds: [
+              {
+                id: "433739610",
+                provider: "flo",
+                type: "track",
+              },
+            ],
+          },
+          title: "Amy",
+        },
+        {
+          artists: [
+            {
+              creditedName: "백예린 (Yerin Baek)",
+              externalIds: [
+                {
+                  id: "80137177",
+                  provider: "flo",
+                  type: "artist",
+                },
+              ],
+              name: "백예린 (Yerin Baek)",
+            },
+          ],
+          length: 200000,
+          number: 6,
+          recording: {
+            externalIds: [
+              {
+                id: "433739611",
+                provider: "flo",
+                type: "track",
+              },
+            ],
+          },
+          title: "True lover",
+        },
+        {
+          artists: [
+            {
+              creditedName: "백예린 (Yerin Baek)",
+              externalIds: [
+                {
+                  id: "80137177",
+                  provider: "flo",
+                  type: "artist",
+                },
+              ],
+              name: "백예린 (Yerin Baek)",
+            },
+          ],
+          length: 253000,
+          number: 7,
+          recording: {
+            externalIds: [
+              {
+                id: "433739612",
+                provider: "flo",
+                type: "track",
+              },
+            ],
+          },
+          title: "Point (Feat. Loopy)",
+        },
+        {
+          artists: [
+            {
+              creditedName: "백예린 (Yerin Baek)",
+              externalIds: [
+                {
+                  id: "80137177",
+                  provider: "flo",
+                  type: "artist",
+                },
+              ],
+              name: "백예린 (Yerin Baek)",
+            },
+          ],
+          length: 261000,
+          number: 8,
+          recording: {
+            externalIds: [
+              {
+                id: "433739613",
+                provider: "flo",
+                type: "track",
+              },
+            ],
+          },
+          title: "Square (2017)",
+        },
+        {
+          artists: [
+            {
+              creditedName: "백예린 (Yerin Baek)",
+              externalIds: [
+                {
+                  id: "80137177",
+                  provider: "flo",
+                  type: "artist",
+                },
+              ],
+              name: "백예린 (Yerin Baek)",
+            },
+          ],
+          length: 201000,
+          number: 9,
+          recording: {
+            externalIds: [
+              {
+                id: "433739614",
+                provider: "flo",
+                type: "track",
+              },
+            ],
+          },
+          title: "London",
+        },
+      ],
+    },
+  ],
+  packaging: "None",
+  releaseDate: {
+    date: {
+      day: 10,
+      month: 12,
+      year: 2019,
+    },
+    quality: "assumed-valid",
+  },
+  status: "Official",
+  title: "Every letter I sent you.",
+  types: [
+    "Album",
+  ],
+}
+`;
+
+snapshot[`FLO provider > release lookup > single marked as regular album 1`] = `
+{
+  artists: [
+    {
+      creditedName: "Nordex",
+      externalIds: [
+        {
+          id: "404895489",
+          provider: "flo",
+          type: "artist",
+        },
+      ],
+      name: "Nordex",
+    },
+  ],
+  availableIn: [
+    "KR",
+  ],
+  copyright: "℗ 2023 Arcadia Studio
+© 2025 Uta Makes Music",
+  excludedFrom: [],
+  externalLinks: [
+    {
+      types: [
+        "paid streaming",
+      ],
+      url: "https://www.music-flo.com/detail/album/442878411/albumtrack",
+    },
+  ],
+  images: [
+    {
+      thumbUrl: "https://cdn.music-flo.com/image/v2/album/411/878/42/04/442878411_1861b7a2d4306c99_o.jpg?1756887239979/dims/resize/500x500/quality/90",
+      types: [
+        "front",
+      ],
+      url: "https://cdn.music-flo.com/image/v2/album/411/878/42/04/442878411_1861b7a2d4306c99_o.jpg",
+    },
+  ],
+  info: {
+    messages: [
+      {
+        provider: "FLO",
+        text: "FLO classifies this as a regular album, please check the release group type",
+        type: "warning",
+      },
+    ],
+    providers: [
+      {
+        apiUrl: "https://www.music-flo.com/api/meta/v1/album/442878411",
+        id: "442878411",
+        internalName: "flo",
+        lookup: {
+          method: "id",
+          value: "442878411",
+        },
+        name: "FLO",
+        url: "https://www.music-flo.com/detail/album/442878411/albumtrack",
+      },
+    ],
+  },
+  labels: [],
+  media: [
+    {
+      format: "Digital Media",
+      number: 1,
+      tracklist: [
+        {
+          artists: [
+            {
+              creditedName: "Nordex",
+              externalIds: [
+                {
+                  id: "404895489",
+                  provider: "flo",
+                  type: "artist",
+                },
+              ],
+              name: "Nordex",
+            },
+          ],
+          length: 90000,
+          number: 1,
+          recording: {
+            externalIds: [
+              {
+                id: "553990907",
+                provider: "flo",
+                type: "track",
+              },
+            ],
+          },
+          title: "Special Z",
+        },
+      ],
+    },
+  ],
+  packaging: "None",
+  releaseDate: {
+    date: {
+      day: 8,
+      month: 9,
+      year: 2023,
+    },
+    quality: "assumed-valid",
+  },
+  status: "Official",
+  title: "Special Z",
+  types: [
+    "Album",
+  ],
+}
+`;
