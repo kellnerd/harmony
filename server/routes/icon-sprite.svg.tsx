@@ -1,5 +1,6 @@
 import IconBrandBeatport from '@/server/icons/BrandBeatport.tsx';
 import IconBrandDiscogs from '@/server/icons/BrandDiscogs.tsx';
+import IconBrandFlo from '@/server/icons/BrandFlo.tsx';
 import IconBrandIfpi from '@/server/icons/BrandIfpi.tsx';
 import IconBrandMetaBrainz from '@/server/icons/BrandMetaBrainz.tsx';
 import IconBrandOtotoy from '@/server/icons/BrandOtotoy.tsx';
@@ -64,6 +65,7 @@ const icons: Icon[] = [
 	IconBrandBugs,
 	IconBrandDeezer,
 	IconBrandDiscogs,
+	IconBrandFlo,
 	IconBrandGit,
 	IconBrandIfpi,
 	IconBrandMetaBrainz,
