@@ -7,11 +7,12 @@ import { stubProviderLookups, stubTokenRetrieval } from '@/providers/test_stubs.
 import { downloadMode } from '@/utils/fetch_stub.ts';
 import { assert } from 'std/assert/assert.ts';
 import { assertEquals } from 'std/assert/assert_equals.ts';
-import { afterAll, describe } from '@std/testing/bdd';
-import type { Stub } from '@std/testing/mock';
+import { afterAll, describe, it } from '@std/testing/bdd';
+import { type Stub, stub } from '@std/testing/mock';
 import { assertSnapshot } from '@std/testing/snapshot';
 
 import SpotifyProvider from './mod.ts';
+import type { TrackList } from './api_types.ts';
 
 describe('Spotify provider', () => {
 	const spotify = new SpotifyProvider(makeProviderOptions());
@@ -102,6 +103,44 @@ describe('Spotify provider', () => {
 			},
 		}],
 	});
+
+	if (!downloadMode) {
+		for (const individualStatus of [200, 403]) {
+			it(`handles forbidden batch requests (individual track status ${individualStatus})`, async () => {
+				const trackId = '2plbrEY59IikOBgBGLjaoe';
+				const batchUrl = new URL(`tracks?ids=${trackId}`, spotify.apiBaseUrl);
+				const batch = await spotify.query<TrackList>(batchUrl, {});
+				assert(batch.content.tracks[0].external_ids?.isrc);
+				const fetchJSON = spotify['fetchJSON'].bind(spotify);
+				using _trackStub = stub(
+					spotify,
+					// @ts-ignore-error -- Protected method is accessible in JS.
+					'fetchJSON',
+					async (input: string | URL) => {
+						const url = new URL(input);
+						if (url.href === batchUrl.href) {
+							return { ...batch, content: { error: { status: 403, message: 'Forbidden' } } };
+						}
+						if (url.pathname === `/v1/tracks/${trackId}`) {
+							return {
+								...batch,
+								content: individualStatus === 200
+									? batch.content.tracks[0]
+									: { error: { status: individualStatus, message: 'Forbidden' } },
+							};
+						}
+						return await fetchJSON(input);
+					},
+				);
+
+				const release = await spotify.getRelease('10FLjwfpbxLmW8c25Xyc2N', releaseOptions);
+				const tracks = release.media.flatMap((medium) => medium.tracklist);
+				assertEquals(tracks.length, 1);
+				assertEquals(tracks[0].isrc, individualStatus === 200 ? batch.content.tracks[0].external_ids?.isrc : undefined);
+				assertEquals(release.info.messages.length, individualStatus === 200 ? 0 : 1);
+			});
+		}
+	}
 
 	afterAll(() => {
 		stubs.forEach((stub) => stub.restore());
