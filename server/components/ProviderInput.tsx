@@ -28,11 +28,12 @@ export function ProviderCheckbox({
 			title={disabled ? 'Provider does not support GTIN lookups' : undefined}
 		>
 			<ProviderIcon providerName={providerName} />
-			{providerName}
+			<span class='provider-name'>{providerName}</span>
 			{(loadDefaults && !disabled)
 				? (
 					<PersistentCheckbox
 						name={internalName}
+						aria-label={providerName}
 						id={id}
 						namespace='persist'
 						initialValue={enabled}
@@ -41,7 +42,17 @@ export function ProviderCheckbox({
 						useCookie={storeChanges}
 					/>
 				)
-				: <input type='checkbox' name={internalName} id={id} checked={enabled} value='' disabled={disabled} />}
+				: (
+					<input
+						type='checkbox'
+						name={internalName}
+						id={id}
+						checked={enabled}
+						value=''
+						disabled={disabled}
+						aria-label={providerName}
+					/>
+				)}
 		</label>
 	);
 }

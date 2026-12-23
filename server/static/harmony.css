@@ -482,6 +482,10 @@ label.provider-input {
 	gap: 0.5em;
 }
 
+.hide-provider-names form label.provider-input .provider-name {
+	display: none;
+}
+
 label.bandcamp,
 td.bandcamp {
 	background-color: var(--bandcamp);
