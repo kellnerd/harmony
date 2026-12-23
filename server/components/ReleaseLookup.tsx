@@ -1,3 +1,4 @@
+import { GTINInput } from '@/server/islands/GTINInput.tsx';
 import { PersistentTextInput } from '@/server/islands/PersistentInput.tsx';
 import InputWithOverlay, { applyOverlayToInput } from './InputWithOverlay.tsx';
 import { ProviderCheckboxes } from './ProviderInput.tsx';
@@ -33,9 +34,7 @@ export default function ReleaseLookup({
 				<InputWithOverlay name='url' id='url-input' value={externalUrl} placeholder='Provider release URL'>
 					<SpriteIcon name='world-www' />
 				</InputWithOverlay>
-				<InputWithOverlay name='gtin' id='gtin-input' value={gtin} placeholder='GTIN/EAN/UPC (Barcode)'>
-					<SpriteIcon name='barcode' />
-				</InputWithOverlay>
+				<GTINInput name='gtin' id='gtin-input' value={gtin} />
 				{applyOverlayToInput(
 					<SpriteIcon name='world-pin' />,
 					isActiveLookup
