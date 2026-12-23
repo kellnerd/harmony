@@ -23,7 +23,7 @@ import { extractMBID } from '@/musicbrainz/extract_mbid.ts';
 import { variousArtists } from '@/musicbrainz/special_entities.ts';
 import { providers as providerRegistry } from '@/providers/mod.ts';
 import { encodeReleaseLookupState } from '@/server/permalink.ts';
-import { extractReleaseLookupState } from '@/server/state.ts';
+import { addExternalUrls, extractReleaseLookupState } from '@/server/state.ts';
 import { LookupError } from '@/utils/errors.ts';
 import { isDefined } from '@/utils/predicate.ts';
 import { filterErrorEntries } from '@/utils/record.ts';
@@ -54,11 +54,12 @@ export default defineRoute(async (req, ctx) => {
 			const {
 				gtin,
 				urls,
+				externalUrls,
 				regions,
 				providerIds,
 				providers,
 				snapshotMaxTimestamp,
-			} = extractReleaseLookupState(ctx.url, req.headers);
+			} = extractReleaseLookupState(ctx.url, providerRegistry, req.headers);
 			const options: ReleaseOptions = {
 				withSeparateMedia: true,
 				withISRC: true,
@@ -91,6 +92,7 @@ export default defineRoute(async (req, ctx) => {
 				prefer: ['MusicBrainz'],
 				primaryProvider: 'MusicBrainz',
 			});
+			addExternalUrls(release, externalUrls);
 
 			const providerReleaseMap = filterErrorEntries(await lookup.getCompleteProviderReleaseMapping());
 			allImages = Object.entries(providerReleaseMap).flatMap(([provider, release]) =>

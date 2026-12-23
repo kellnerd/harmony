@@ -7,9 +7,9 @@ import { ReleaseSeeder } from '@/server/islands/ReleaseSeeder.tsx';
 import { codeUrl, musicbrainzTargetServer } from '@/config.ts';
 import { CombinedReleaseLookup } from '@/lookup.ts';
 import { resolveReleaseMbids } from '@/musicbrainz/mbid_mapping.ts';
-import { defaultProviderPreferences } from '@/providers/mod.ts';
+import { defaultProviderPreferences, providers as providerRegistry } from '@/providers/mod.ts';
 import { createReleasePermalink } from '@/server/permalink.ts';
-import { extractReleaseLookupState } from '@/server/state.ts';
+import { addExternalUrls, extractReleaseLookupState } from '@/server/state.ts';
 import { LookupError } from '@/utils/errors.ts';
 import { filterErrorEntries } from '@/utils/record.ts';
 import { Head } from 'fresh/runtime.ts';
@@ -42,12 +42,13 @@ export default defineRoute(async (req, ctx) => {
 		const {
 			gtin,
 			urls,
+			externalUrls,
 			regions,
 			providerIds,
 			providers,
 			snapshotMaxTimestamp,
 			templateProviders,
-		} = extractReleaseLookupState(seederSourceUrl, req.headers);
+		} = extractReleaseLookupState(seederSourceUrl, providerRegistry, req.headers);
 		const options: ReleaseOptions = {
 			withSeparateMedia: true,
 			withAllTrackArtists: true,
@@ -73,6 +74,7 @@ export default defineRoute(async (req, ctx) => {
 			if (snapshotMaxTimestamp === undefined) {
 				await resolveReleaseMbids(release);
 			}
+			addExternalUrls(release, externalUrls);
 
 			const mbInfo = release.info.providers.find((provider) => provider.name === 'MusicBrainz');
 			if (mbInfo && !mbInfo.isTemplate) {
