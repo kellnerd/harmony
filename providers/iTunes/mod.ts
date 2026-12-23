@@ -4,6 +4,7 @@ import { DurationPrecision, FeatureQuality, FeatureQualityMap } from '@/provider
 import { fillMediumsTracklistGaps } from '@/harmonizer/tracklist_gap.ts';
 import { parseISODateTime, PartialDate } from '@/utils/date.ts';
 import { isEqualGTIN, isValidGTIN } from '@/utils/gtin.ts';
+import { distinctBy } from '@std/collections/distinct-by';
 
 import type { Collection, Kind, ReleaseResult, Track } from './api_types.ts';
 import type {
@@ -138,10 +139,13 @@ export class iTunesReleaseLookup extends ReleaseApiLookup<iTunesProvider, Releas
 
 		// Skip bonus items like booklets.
 		const validTrackKinds: Kind[] = ['song', 'music-video'];
-		const tracks = data.results.filter((result) =>
-			result.wrapperType === 'track' && 'collectionId' in result && result.collectionId === collection.collectionId &&
-			validTrackKinds.includes(result.kind)
-		) as Track[];
+		const tracks = distinctBy(
+			data.results.filter((result) =>
+				result.wrapperType === 'track' && 'collectionId' in result && result.collectionId === collection.collectionId &&
+				validTrackKinds.includes(result.kind)
+			) as Track[],
+			(track) => track.trackId,
+		);
 
 		// Warn about releases without returned tracks.
 		if (!tracks.length) {
