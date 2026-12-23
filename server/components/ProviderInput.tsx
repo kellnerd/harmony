@@ -3,6 +3,7 @@ import { PersistentCheckbox } from '@/server/islands/PersistentInput.tsx';
 
 import { providers } from '@/providers/mod.ts';
 import { FeatureQuality } from '@/providers/features.ts';
+import type { ComponentChildren } from 'preact';
 
 export function ProviderCheckbox({
 	providerName,
@@ -28,11 +29,12 @@ export function ProviderCheckbox({
 			title={disabled ? 'Provider does not support GTIN lookups' : undefined}
 		>
 			<ProviderIcon providerName={providerName} />
-			{providerName}
+			<span class='provider-name'>{providerName}</span>
 			{(loadDefaults && !disabled)
 				? (
 					<PersistentCheckbox
 						name={internalName}
+						aria-label={providerName}
 						id={id}
 						namespace='persist'
 						initialValue={enabled}
@@ -41,13 +43,24 @@ export function ProviderCheckbox({
 						useCookie={storeChanges}
 					/>
 				)
-				: <input type='checkbox' name={internalName} id={id} checked={enabled} value='' disabled={disabled} />}
+				: (
+					<input
+						type='checkbox'
+						name={internalName}
+						id={id}
+						checked={enabled}
+						value=''
+						disabled={disabled}
+						aria-label={providerName}
+					/>
+				)}
 		</label>
 	);
 }
 
-export function ProviderCheckboxes({ enabledProviders, loadDefaults = false, storeChanges = false }: {
+export function ProviderCheckboxes({ enabledProviders, loadDefaults = false, storeChanges = false, children }: {
 	enabledProviders?: Set<string>;
+	children?: ComponentChildren;
 	loadDefaults?: boolean;
 	storeChanges?: boolean;
 }) {
@@ -68,6 +81,7 @@ export function ProviderCheckboxes({ enabledProviders, loadDefaults = false, sto
 					/>
 				);
 			})}
+			{children}
 		</div>
 	);
 }

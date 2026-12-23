@@ -1,7 +1,6 @@
 import { ErrorMessageBox } from '@/server/components/MessageBox.tsx';
 import { Release } from '@/server/components/Release.tsx';
 import ReleaseLookup from '@/server/components/ReleaseLookup.tsx';
-import { SpriteIcon } from '@/server/components/SpriteIcon.tsx';
 import { ReleaseSeeder } from '@/server/islands/ReleaseSeeder.tsx';
 
 import { codeUrl, musicbrainzTargetServer } from '@/config.ts';
@@ -134,14 +133,8 @@ export default defineRoute(async (req, ctx) => {
 					gtin={gtinInput}
 					externalUrl={urlInput}
 					regions={regionsInput}
+					permalink={release && createReleasePermalink(release.info, ctx.url).href}
 				/>
-				{release && (
-					<p class='center'>
-						<a href={createReleasePermalink(release.info, ctx.url).href}>
-							<SpriteIcon name='link' />Permalink
-						</a>
-					</p>
-				)}
 				{errors.map((error, index) => <ErrorMessageBox error={error} currentUrl={ctx.url} key={index} />)}
 				{release && <Release release={release} releaseMap={releaseMap} />}
 				{release && (

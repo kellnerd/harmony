@@ -2,8 +2,9 @@ import Footer from '@/server/components/Footer.tsx';
 import { NavigationBar } from '@/server/components/NavigationBar.tsx';
 
 import { defineApp } from 'fresh/server.ts';
+import { getCookies } from 'std/http/cookie.ts';
 
-export default defineApp((_req, ctx) => {
+export default defineApp((req, ctx) => {
 	// OpenGraph image URL must be absolute.
 	const logoUrl = new URL('/harmony-logo.svg', ctx.url);
 	const isLandingPage = ctx.url.pathname === '/';
@@ -23,7 +24,7 @@ export default defineApp((_req, ctx) => {
 				<link rel='icon' href='/favicon.svg' sizes='any' type='image/svg+xml' />
 				<link rel='manifest' href='/site.webmanifest' />
 			</head>
-			<body>
+			<body class={getCookies(req.headers)['lookup.hideProviderNames'] === '1' ? 'hide-provider-names' : undefined}>
 				{!isLandingPage && <NavigationBar />}
 				<ctx.Component />
 				<Footer />

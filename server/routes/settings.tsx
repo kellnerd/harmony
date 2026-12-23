@@ -34,6 +34,7 @@ export default function Settings() {
 					useCookie
 				/>
 			</div>
+			<CheckboxSettingRow name='lookup.hideProviderNames' label='Hide provider names in release lookup' useCookie />
 			<h3>Annotation Content</h3>
 			<p>Select additional information which can’t be imported directly and should be added to the annotation.</p>
 			<CheckboxSettingRow name='annotation.copyright' label='Copyright lines' defaultValue />

@@ -12,6 +12,7 @@ interface ReleaseLookupProps {
 	externalUrl?: string;
 	regions?: string[];
 	formAction?: string;
+	permalink?: string;
 }
 
 export default function ReleaseLookup({
@@ -20,6 +21,7 @@ export default function ReleaseLookup({
 	externalUrl = '',
 	regions = [],
 	formAction = '',
+	permalink,
 }: ReleaseLookupProps) {
 	const regionValue = regions.join(',');
 	const isActiveLookup = (externalUrl !== '') || (gtin !== '') || Boolean(enabledProviders?.size);
@@ -63,7 +65,13 @@ export default function ReleaseLookup({
 					<SpriteIcon name='search' />
 				</InputWithOverlay>
 			</div>
-			<ProviderCheckboxes enabledProviders={enabledProviders} loadDefaults={!isActiveLookup} storeChanges={false} />
+			<ProviderCheckboxes enabledProviders={enabledProviders} loadDefaults={!isActiveLookup} storeChanges={false}>
+				{permalink && (
+					<a href={permalink}>
+						<SpriteIcon name='link' />Permalink
+					</a>
+				)}
+			</ProviderCheckboxes>
 		</form>
 	);
 }
