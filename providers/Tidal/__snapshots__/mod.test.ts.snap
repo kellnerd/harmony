@@ -31,7 +31,7 @@ snapshot[`Tidal provider > release lookup > live album with video tracks and fea
       types: [
         "front",
       ],
-      url: "https://resources.tidal.com/images/bf26cf4f/1f9a/4f70/a485/e707c3c89079/1280x1280.jpg",
+      url: "https://resources.tidal.com/images/bf26cf4f/1f9a/4f70/a485/e707c3c89079/origin.jpg",
     },
   ],
   info: {
@@ -484,7 +484,7 @@ snapshot[`Tidal provider > release lookup > single by two artists (v2 API) 1`] =
       types: [
         "front",
       ],
-      url: "https://resources.tidal.com/images/d55c740a/fc2c/4352/ad58/ffd1bce34b87/1280x1280.jpg",
+      url: "https://resources.tidal.com/images/d55c740a/fc2c/4352/ad58/ffd1bce34b87/origin.jpg",
     },
   ],
   info: {
@@ -605,7 +605,7 @@ snapshot[`Tidal provider > release lookup > lyric video (v2 API) 1`] = `
       types: [
         "front",
       ],
-      url: "https://resources.tidal.com/images/931df7cf/57ce/47f8/9a6e/c7cea3e19287/1280x720.jpg",
+      url: "https://resources.tidal.com/images/931df7cf/57ce/47f8/9a6e/c7cea3e19287/origin.jpg",
     },
   ],
   info: {

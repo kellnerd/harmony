@@ -5,7 +5,7 @@ import type TidalProvider from '@/providers/Tidal/mod.ts';
 import { formatCopyrightSymbols } from '@/utils/copyright.ts';
 import { capitalizeReleaseType } from '@/harmonizer/release_types.ts';
 import { fillMediumsTracklistGaps } from '@/harmonizer/tracklist_gap.ts';
-import { selectLargestImage } from '@/utils/image.ts';
+import { selectTidalArtwork } from '../artwork.ts';
 import { CacheMissError, ProviderError } from '@/utils/errors.ts';
 import { parseHyphenatedDate } from '@/utils/date.ts';
 import { parseISODuration } from '@/utils/time.ts';
@@ -316,7 +316,7 @@ export class TidalV2ReleaseLookup extends ReleaseApiLookup<TidalProvider, Single
 				height: link.meta.height,
 			};
 		}) ?? [];
-		return selectLargestImage(allImages, ['front']);
+		return selectTidalArtwork(allImages);
 	}
 
 	private getLabels(rawRelease: SingleDataDocument<ReleaseResource>): Label[] {
