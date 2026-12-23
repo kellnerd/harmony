@@ -1,8 +1,41 @@
-import { mergeResolvableEntityArray, mergeSortedResolvableEntityArray } from './merge.ts';
-import type { ResolvableEntity } from '@/harmonizer/types.ts';
+import { mergeRelease, mergeResolvableEntityArray, mergeSortedResolvableEntityArray } from './merge.ts';
+import type { HarmonyRelease, ResolvableEntity } from '@/harmonizer/types.ts';
 
 import { describe, it } from '@std/testing/bdd';
 import { assertEquals } from 'std/assert/assert_equals.ts';
+
+describe('mergeRelease', () => {
+	it('tracks all providers of merged region availability', () => {
+		function fakeRelease(name: string, availableIn?: string[], excludedFrom?: string[]): HarmonyRelease {
+			return {
+				title: 'Test',
+				artists: [],
+				media: [],
+				externalLinks: [],
+				availableIn,
+				excludedFrom,
+				info: {
+					providers: [{ name, internalName: name, id: '1', url: '', lookup: { method: 'id', value: '1' } }],
+					messages: [],
+				},
+			};
+		}
+
+		const release = mergeRelease({
+			A: fakeRelease('A', ['US', 'GB', 'US'], ['JP', 'CA', 'AU']),
+			B: fakeRelease('B', ['US', 'JP'], ['GB', 'CA']),
+			C: fakeRelease('C'),
+			D: new Error('Lookup failed'),
+		});
+
+		assertEquals(release.availableIn, ['US', 'GB', 'JP']);
+		assertEquals(release.excludedFrom, ['CA', 'AU']);
+		assertEquals(release.info.regionSources, {
+			availableIn: { US: ['A', 'B'], GB: ['A'], JP: ['B'] },
+			excludedFrom: { CA: ['A', 'B'], AU: ['A'] },
+		});
+	});
+});
 
 function fakeEntity(name: string, ...providers: string[]): ResolvableEntity {
 	return {
