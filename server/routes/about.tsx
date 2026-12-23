@@ -21,6 +21,14 @@ export default function About() {
 					Release URL from one of the supported providers. Can be specified multiple times to lookup multiple sources.
 				</dd>
 				<dt>
+					<code>external_url</code>
+				</dt>
+				<dd>
+					Additional HTTP(S) URL to seed as a release URL relationship in MusicBrainz without looking up its metadata.
+					Can be specified multiple times alongside the lookup parameters. Make sure each URL belongs to the same
+					release and check its relationship type in the MusicBrainz editor.
+				</dd>
+				<dt>
 					<code>gtin</code>
 				</dt>
 				<dd>
