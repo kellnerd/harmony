@@ -2,6 +2,7 @@ import { createReleasePermalink, encodeReleaseLookupState } from '@/server/perma
 import { type AnnotationIncludes, buildAnnotation } from './annotation.ts';
 import { determineReleaseEventCountries } from './release_countries.ts';
 import { urlTypeIds } from './type_id.ts';
+import { join } from 'std/url/join.ts';
 import { preferArray } from 'utils/array/scalar.js';
 import { flatten } from 'utils/object/flatten.js';
 
@@ -16,8 +17,22 @@ import type {
 	ReleaseUrlSeed,
 	TrackSeed,
 } from '@kellnerd/musicbrainz/seeding/release';
-import type { ArtistCreditName, HarmonyRelease, LinkType, ReleaseInfo } from '@/harmonizer/types.ts';
+import type { ArtistCreditName, Artwork, HarmonyRelease, LinkType, ReleaseInfo } from '@/harmonizer/types.ts';
 import type { FormDataRecord } from 'utils/types.d.ts';
+
+const coverArtTypeIds = { front: 1, back: 2, track: 7 };
+
+/** Creates an Enhanced Cover Art Uploads seed link for a single image. */
+export function createCoverArtSeedLink(releaseUrl: URL, artwork: Artwork, origin: URL): URL {
+	const url = join(releaseUrl, 'add-cover-art');
+	url.searchParams.set('x_seed.image.0.url', artwork.url);
+	url.searchParams.set(
+		'x_seed.image.0.types',
+		JSON.stringify(artwork.types?.map((type) => coverArtTypeIds[type]) ?? []),
+	);
+	url.searchParams.set('x_seed.origin', origin.href);
+	return url;
+}
 
 export interface ReleaseSeedOptions {
 	/** URL of the project which was used to seed the release, for edit notes. */

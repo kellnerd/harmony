@@ -2,7 +2,7 @@ import { ProviderIcon } from '@/server/components/ProviderIcon.tsx';
 
 import type { Artwork } from '@/harmonizer/types.ts';
 
-export function CoverImage({ artwork }: { artwork: Artwork }) {
+export function CoverImage({ artwork, seedUrl }: { artwork: Artwork; seedUrl?: URL }) {
 	const { provider } = artwork;
 	let description = artwork.types?.join(' + ') ?? 'cover';
 	if (artwork.comment) {
@@ -32,6 +32,7 @@ export function CoverImage({ artwork }: { artwork: Artwork }) {
 						)
 						: new URL(artwork.url).hostname}
 				</span>
+				{seedUrl && <a href={seedUrl.href}>Add cover art (ECAU)</a>}
 			</figcaption>
 		</figure>
 	);
