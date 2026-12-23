@@ -105,6 +105,10 @@ describe('Tidal provider', () => {
 			release: new URL('https://tidal.com/album/381265361'),
 			assert: (release) => {
 				assertEquals(release.images?.length, 1, 'Release should have a cover');
+				assertEquals(
+					release.images?.[0].url,
+					'https://resources.tidal.com/images/d55c740a/fc2c/4352/ad58/ffd1bce34b87/origin.jpg',
+				);
 				assert(apiUrlIncludes(release).includes('coverArt'), 'API URL should contain coverArt include');
 			},
 		}, {

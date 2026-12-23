@@ -4,7 +4,7 @@ import { ProviderError } from '@/utils/errors.ts';
 import { capitalizeReleaseType } from '@/harmonizer/release_types.ts';
 import { formatCopyrightSymbols } from '@/utils/copyright.ts';
 import { parseHyphenatedDate } from '@/utils/date.ts';
-import { selectLargestImage } from '@/utils/image.ts';
+import { selectTidalArtwork } from '../artwork.ts';
 import type TidalProvider from '@/providers/Tidal/mod.ts';
 
 import type { Album, AlbumItem, Resource, Result, SimpleArtist } from './api_types.ts';
@@ -98,7 +98,7 @@ export class TidalV1ReleaseLookup extends ReleaseApiLookup<TidalProvider, Album>
 		};
 		const rawTracklist = await this.getRawTracklist(rawRelease.id);
 		const media = this.convertRawTracklist(rawTracklist);
-		const artwork = selectLargestImage(rawRelease.imageCover, ['front']);
+		const artwork = selectTidalArtwork(rawRelease.imageCover);
 		return {
 			title: rawRelease.title,
 			artists: rawRelease.artists.map(this.convertRawArtist.bind(this)),

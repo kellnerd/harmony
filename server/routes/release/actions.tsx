@@ -20,9 +20,10 @@ import type {
 import { CombinedReleaseLookup } from '@/lookup.ts';
 import { MB } from '@/musicbrainz/api_client.ts';
 import { extractMBID } from '@/musicbrainz/extract_mbid.ts';
+import { createCoverArtSeedLink } from '@/musicbrainz/seeding.ts';
 import { variousArtists } from '@/musicbrainz/special_entities.ts';
 import { providers as providerRegistry } from '@/providers/mod.ts';
-import { encodeReleaseLookupState } from '@/server/permalink.ts';
+import { createReleasePermalink, encodeReleaseLookupState } from '@/server/permalink.ts';
 import { extractReleaseLookupState } from '@/server/state.ts';
 import { LookupError } from '@/utils/errors.ts';
 import { isDefined } from '@/utils/predicate.ts';
@@ -42,7 +43,7 @@ export default defineRoute(async (req, ctx) => {
 	let mbArtists: EntityWithUrlRels[] = [];
 	let mbLabels: EntityWithUrlRels[] = [];
 	let mbRecordings: EntityWithUrlRels[] = [];
-	let allImages: Artwork[] = [];
+	let allImages: (Artwork & { origin: URL })[] = [];
 	let allRecordings: ResolvableEntity[] = [];
 
 	try {
@@ -93,9 +94,10 @@ export default defineRoute(async (req, ctx) => {
 			});
 
 			const providerReleaseMap = filterErrorEntries(await lookup.getCompleteProviderReleaseMapping());
-			allImages = Object.entries(providerReleaseMap).flatMap(([provider, release]) =>
-				release.images?.map((image) => ({ ...image, provider })) ?? []
-			);
+			allImages = Object.entries(providerReleaseMap).flatMap(([provider, release]) => {
+				const origin = createReleasePermalink(release.info, new URL('../', ctx.url));
+				return release.images?.map((image) => ({ ...image, provider, origin })) ?? [];
+			});
 
 			const allTracks = release.media.flatMap((medium) => medium.tracklist);
 
@@ -228,7 +230,13 @@ export default defineRoute(async (req, ctx) => {
 						</div>
 					</div>
 				)}
-				{allImages.map((artwork) => <CoverImage artwork={artwork} key={artwork.url} />)}
+				{allImages.map((artwork) => (
+					<CoverImage
+						artwork={artwork}
+						seedUrl={releaseUrl && createCoverArtSeedLink(releaseUrl, artwork, artwork.origin)}
+						key={artwork.url}
+					/>
+				))}
 				{releaseUrl && (
 					<LinkWithMusicBrainz
 						entities={allRecordings}
