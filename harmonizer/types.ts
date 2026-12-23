@@ -271,6 +271,11 @@ export type ReleaseInfo = {
 export interface MergedReleaseInfo extends ReleaseInfo {
 	/** Mapping from release/track properties to the used provider for these properties. */
 	sourceMap: Partial<Record<PreferenceProperty, ProviderName>>;
+	/** Providers contributing to each region in the merged availability lists. */
+	regionSources: {
+		availableIn: Record<CountryCode, ProviderName[]>;
+		excludedFrom: Record<CountryCode, ProviderName[]>;
+	};
 	incompatibleData: IncompatibilityInfo[];
 }
 
