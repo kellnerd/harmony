@@ -91,6 +91,16 @@ describe('iTunes provider', () => {
 				assertEquals(release.title, 'Nightmare·Escape The ERA', 'Automatic " - EP" title suffix should be dropped');
 			},
 		}, {
+			description: 'GTIN lookup with a duplicated music video',
+			release: 3615938016152,
+			options: { regions: new Set(['GB']) },
+			assert: (release) => {
+				const allTracks = release.media.flatMap((medium) => medium.tracklist);
+				assertEquals(allTracks.length, 11, 'Release should have 11 tracks');
+				assertEquals(allTracks.filter((track) => track.type === 'video').length, 1);
+				assertEquals(allTracks[10].type, 'video', 'Track 11 should be a video');
+			},
+		}, {
 			description: 'VA compilation with missing tracks',
 			release: new URL('https://music.apple.com/gb/album/hits-of-the-90s/255636575'),
 			assert: (release) => {
