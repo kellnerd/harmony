@@ -3,6 +3,7 @@ import { PersistentCheckbox } from '@/server/islands/PersistentInput.tsx';
 
 import { providers } from '@/providers/mod.ts';
 import { FeatureQuality } from '@/providers/features.ts';
+import type { ComponentChildren } from 'preact';
 
 export function ProviderCheckbox({
 	providerName,
@@ -57,8 +58,9 @@ export function ProviderCheckbox({
 	);
 }
 
-export function ProviderCheckboxes({ enabledProviders, loadDefaults = false, storeChanges = false }: {
+export function ProviderCheckboxes({ enabledProviders, loadDefaults = false, storeChanges = false, children }: {
 	enabledProviders?: Set<string>;
+	children?: ComponentChildren;
 	loadDefaults?: boolean;
 	storeChanges?: boolean;
 }) {
@@ -79,6 +81,7 @@ export function ProviderCheckboxes({ enabledProviders, loadDefaults = false, sto
 					/>
 				);
 			})}
+			{children}
 		</div>
 	);
 }
