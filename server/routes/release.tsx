@@ -6,11 +6,13 @@ import { ReleaseSeeder } from '@/server/islands/ReleaseSeeder.tsx';
 
 import { codeUrl, musicbrainzTargetServer } from '@/config.ts';
 import { CombinedReleaseLookup } from '@/lookup.ts';
+import { MB } from '@/musicbrainz/api_client.ts';
 import { resolveReleaseMbids } from '@/musicbrainz/mbid_mapping.ts';
 import { defaultProviderPreferences } from '@/providers/mod.ts';
 import { createReleasePermalink } from '@/server/permalink.ts';
 import { extractReleaseLookupState } from '@/server/state.ts';
 import { LookupError } from '@/utils/errors.ts';
+import { pluralWithCount } from '@/utils/plural.ts';
 import { filterErrorEntries } from '@/utils/record.ts';
 import { Head } from 'fresh/runtime.ts';
 import { defineRoute } from 'fresh/server.ts';
@@ -86,12 +88,27 @@ export default defineRoute(async (req, ctx) => {
 			}
 
 			// Warn about potential duplicate releases on MB which already have some of the external links.
+			const trackCount = release.media.reduce((sum, medium) => sum + medium.tracklist.length, 0);
 			for (const [mbid, providerInfo] of groupProvidersByLinkedRelease(release.info.providers)) {
 				const mbUrl = join(musicbrainzTargetServer, 'release', mbid);
 				const providerList = providerInfo.map((provider) => provider.name).join(' / ');
 				let dupeWarning = `Release [${mbid}](${mbUrl}) is already linked to this ${providerList} release`;
 				const dupeIsPartOfLookup = mbInfo?.id === mbid;
 				if (!dupeIsPartOfLookup) {
+					if (trackCount) {
+						try {
+							const mbRelease = await MB.lookup('release', mbid, { inc: ['media'] });
+							const mbTrackCount = mbRelease.media.reduce((sum, medium) => sum + medium['track-count'], 0);
+							if (mbTrackCount !== trackCount) {
+								dupeWarning += ` — **Track count mismatch: ${pluralWithCount(mbTrackCount, 'track')} on MusicBrainz, ${
+									pluralWithCount(trackCount, 'track')
+								} in this lookup**`;
+							}
+						} catch (error) {
+							getLogger('harmony.server').warn(`Could not check track count of release ${mbid}: ${error}`);
+							dupeWarning += ' (track count could not be checked)';
+						}
+					}
 					// Suggest to add the MBID of the potential duplicate to the current lookup (if it was not done already).
 					const dupeLookupUrl = new URL(seederSourceUrl);
 					dupeLookupUrl.searchParams.set('musicbrainz', mbid);
