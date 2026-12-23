@@ -241,7 +241,6 @@ export class SpotifyReleaseLookup extends ReleaseApiLookup<SpotifyProvider, Albu
 
 		// Load full details including ISRCs
 		if (this.options.withISRC) {
-			// Anticipate failures after the removal of the `/tracks` API endpoint.
 			try {
 				return await this.getRawTrackDetails(allTracks);
 			} catch (error) {
@@ -252,8 +251,32 @@ export class SpotifyReleaseLookup extends ReleaseApiLookup<SpotifyProvider, Albu
 	}
 
 	private async getRawTrackDetails(simplifiedTracks: SimplifiedTrack[]): Promise<Track[]> {
-		const allTracks: Track[] = [];
 		const trackIds = simplifiedTracks.map(this.getTrackId.bind(this));
+		try {
+			return await this.getRawTrackDetailsInBatches(trackIds);
+		} catch (error) {
+			// Development Mode apps no longer have access to the batch endpoint.
+			if (
+				!(error instanceof SpotifyResponseError && error.details.error.status === 403) &&
+				!(error instanceof SnapResponseError && error.response.status === 403)
+			) {
+				throw error;
+			}
+		}
+
+		const allTracks: Track[] = [];
+		for (const id of trackIds) {
+			const cacheEntry = await this.provider.query<Track>(new URL(`tracks/${id}`, this.provider.apiBaseUrl), {
+				snapshotMaxTimestamp: this.options.snapshotMaxTimestamp,
+			});
+			this.updateCacheTime(cacheEntry.timestamp);
+			allTracks.push(cacheEntry.content);
+		}
+		return allTracks;
+	}
+
+	private async getRawTrackDetailsInBatches(trackIds: string[]): Promise<Track[]> {
+		const allTracks: Track[] = [];
 
 		// The SimplifiedTrack entries do not contain ISRCs.
 		// Perform track queries to obtain the full details of all tracks.
