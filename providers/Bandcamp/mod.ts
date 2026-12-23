@@ -163,6 +163,12 @@ export default class BandcampProvider extends MetadataProvider {
 	extractEmbeddedJson<Data>(webUrl: URL, maxTimestamp?: number): Promise<CacheEntry<Data>> {
 		return this.fetchJSON<Data>(webUrl, {
 			policy: { maxTimestamp },
+			requestInit: {
+				headers: {
+					// Bandcamp serves its own URLs to crawlers without redirecting to custom domains.
+					'User-Agent': 'Googlebot',
+				},
+			},
 			responseMutator: async (response) => {
 				const isEmbeddedPlayer = webUrl.pathname.startsWith('/EmbeddedPlayer');
 				const html = await response.text();
