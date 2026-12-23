@@ -13,8 +13,8 @@ function checksum(gtin: string) {
 		.reduce((checksum, digit, index) => (checksum + digit * ((length - index) % 2 ? 1 : 3)), 0);
 }
 
-/** Asserts that the given GTIN has an accepted format/length and a valid check digit. */
-export function ensureValidGTIN(gtin: GTIN): void {
+/** Asserts that the given GTIN has an accepted format and length. */
+export function ensureValidGTINFormat(gtin: GTIN): void {
 	gtin = gtin.toString();
 
 	if (!gtin.length) {
@@ -28,9 +28,14 @@ export function ensureValidGTIN(gtin: GTIN): void {
 	if (!gtinLengths.includes(gtin.length)) {
 		throw new TypeError(`GTIN '${gtin}' has an invalid length`);
 	}
+}
+
+/** Asserts that the given GTIN has an accepted format/length and a valid check digit. */
+export function ensureValidGTIN(gtin: GTIN): void {
+	ensureValidGTINFormat(gtin);
 
 	// the checksum of the whole code (including the check digit) has to be a multiple of 10
-	if (checksum(gtin) % 10 !== 0) {
+	if (checksum(gtin.toString()) % 10 !== 0) {
 		throw new TypeError(`Checksum of GTIN '${gtin}' is invalid`);
 	}
 }

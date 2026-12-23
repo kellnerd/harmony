@@ -5,7 +5,7 @@ import { cleanupBogusReleaseLabels } from '@/harmonizer/release_label.ts';
 import { defaultProviderPreferences, providers } from '@/providers/mod.ts';
 import { FeatureQuality } from '@/providers/features.ts';
 import { LookupError, ProviderError } from '@/utils/errors.ts';
-import { ensureValidGTIN, isEqualGTIN, uniqueGtinSet } from '@/utils/gtin.ts';
+import { ensureValidGTINFormat, isEqualGTIN, isValidGTIN, uniqueGtinSet } from '@/utils/gtin.ts';
 import { isDefined, isNotError } from '@/utils/predicate.ts';
 import { ResponseError } from 'snap-storage';
 import { getLogger } from 'std/log/get_logger.ts';
@@ -129,13 +129,19 @@ export class CombinedReleaseLookup {
 		}
 
 		try {
-			ensureValidGTIN(gtin);
+			ensureValidGTINFormat(gtin);
 		} catch (error) {
 			this.messages.push({
 				type: 'error',
 				text: (error as Error).message,
 			});
 			return false;
+		}
+		if (!isValidGTIN(gtin)) {
+			this.messages.push({
+				type: 'warning',
+				text: `Checksum of GTIN '${gtin}' is invalid`,
+			});
 		}
 		this.gtin = gtin.toString();
 

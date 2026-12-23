@@ -2,7 +2,7 @@ import type { ReleaseLookupParameters } from '@/lookup.ts';
 import { assertTimestamp } from '@/harmonizer/timestamp.ts';
 import type { CountryCode, ProviderNameAndId, ReleaseOptions } from '@/harmonizer/types.ts';
 import { providers } from '@/providers/mod.ts';
-import { ensureValidGTIN } from '@/utils/gtin.ts';
+import { ensureValidGTINFormat } from '@/utils/gtin.ts';
 import { isNotEmpty } from '@/utils/predicate.ts';
 import { assertCountryCode } from '@/utils/regions.ts';
 import { getCookies } from 'std/http/cookie.ts';
@@ -29,7 +29,7 @@ export function extractReleaseLookupState(lookupUrl: URL, headers?: Headers): Re
 
 	const gtin = searchParams.get('gtin')?.trim() ?? undefined;
 	if (gtin) {
-		ensureValidGTIN(gtin);
+		ensureValidGTINFormat(gtin);
 	}
 
 	const urls = searchParams.getAll('url').filter(isNotEmpty)
