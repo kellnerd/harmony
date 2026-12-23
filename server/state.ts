@@ -1,7 +1,7 @@
 import type { ReleaseLookupParameters } from '@/lookup.ts';
 import { assertTimestamp } from '@/harmonizer/timestamp.ts';
-import type { CountryCode, ProviderNameAndId, ReleaseOptions } from '@/harmonizer/types.ts';
-import { providers } from '@/providers/mod.ts';
+import type { CountryCode, HarmonyRelease, ProviderNameAndId, ReleaseOptions } from '@/harmonizer/types.ts';
+import type { ProviderRegistry } from '@/providers/registry.ts';
 import { ensureValidGTIN } from '@/utils/gtin.ts';
 import { isNotEmpty } from '@/utils/predicate.ts';
 import { assertCountryCode } from '@/utils/regions.ts';
@@ -23,7 +23,11 @@ function parseRegions(region: string): CountryCode[] {
  *
  * Parses and validates all form parameters and permalink parameters.
  */
-export function extractReleaseLookupState(lookupUrl: URL, headers?: Headers): ReleaseLookupParameters & ReleaseOptions {
+export function extractReleaseLookupState(
+	lookupUrl: URL,
+	providers: Pick<ProviderRegistry, 'internalNames' | 'filterInternalNamesByCategory'>,
+	headers?: Headers,
+): ReleaseLookupParameters & ReleaseOptions & { externalUrls: string[] } {
 	const { searchParams } = lookupUrl;
 	const cookies = headers ? getCookies(headers) : {};
 
@@ -34,6 +38,13 @@ export function extractReleaseLookupState(lookupUrl: URL, headers?: Headers): Re
 
 	const urls = searchParams.getAll('url').filter(isNotEmpty)
 		.map((url) => new URL(url));
+	const externalUrls = searchParams.getAll('external_url').filter(isNotEmpty).map((value) => {
+		const url = new URL(value);
+		if (url.protocol !== 'https:' && url.protocol !== 'http:') {
+			throw new Error(`Unsupported external URL protocol: ${url.protocol}`);
+		}
+		return url.href;
+	});
 
 	let regions = searchParams.getAll('region').filter(isNotEmpty)
 		.flatMap(parseRegions);
@@ -84,8 +95,20 @@ export function extractReleaseLookupState(lookupUrl: URL, headers?: Headers): Re
 		regions: new Set(regions),
 		gtin,
 		urls,
+		externalUrls: [...new Set(externalUrls)],
 		providerIds,
 		snapshotMaxTimestamp,
 		templateProviders,
 	};
+}
+
+/** Adds user-supplied external URLs after the release lookup has finished. */
+export function addExternalUrls(release: HarmonyRelease, externalUrls: string[]) {
+	if (!externalUrls.length) return;
+	release.info.externalUrls = externalUrls;
+	for (const url of externalUrls) {
+		if (!release.externalLinks.some((link) => link.url === url)) {
+			release.externalLinks.push({ url });
+		}
+	}
 }

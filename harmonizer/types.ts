@@ -262,6 +262,8 @@ export type ProviderMessage = {
 };
 
 export type ReleaseInfo = {
+	/** Additional URLs supplied for seeding without a provider lookup. */
+	externalUrls?: string[];
 	/** Information about each provider which was used to lookup the release. */
 	providers: ProviderInfo[];
 	/** Messages from the providers which were used to lookup the release. */

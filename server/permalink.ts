@@ -51,6 +51,9 @@ export function encodeReleaseLookupState(info: ReleaseInfo, options: LookupState
 	if (usedRegion) {
 		state.append('region', usedRegion);
 	}
+	for (const url of info.externalUrls ?? []) {
+		state.append('external_url', url);
+	}
 
 	if (options.permalink) {
 		// Maximum timestamp can be used to load the latest snapshot up to this timestamp for each provider.
