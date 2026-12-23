@@ -7,7 +7,6 @@ import { matchBySimilarName, similarNames } from '@/utils/similarity.ts';
 
 import type {
 	ArtistCreditName,
-	CountryCode,
 	ExternalEntityId,
 	HarmonyRelease,
 	ImmutableTrackProperty,
@@ -73,6 +72,7 @@ export function mergeRelease(
 			providers: [],
 			messages: errorMessages,
 			sourceMap: {},
+			regionSources: { availableIn: {}, excludedFrom: {} },
 			incompatibleData,
 		},
 	};
@@ -92,9 +92,7 @@ export function mergeRelease(
 	const missingReleaseProperties = new Set(immutableReleaseProperties.filter((prop) => !deferredProperties.has(prop)));
 	const missingTrackProperties = new Set(immutableTrackProperties.filter((prop) => !deferredProperties.has(prop)));
 
-	// create temporary sets to speed up merging lists of regions
-	const availableRegions = new Set<CountryCode>();
-	const excludedRegions = new Set<CountryCode>();
+	const { availableIn: availableRegions, excludedFrom: excludedRegions } = mergedRelease.info.regionSources;
 
 	// temporary list of all release group types
 	const releaseGroupTypes = new Array<Iterable<ReleaseGroupType>>();
@@ -155,14 +153,14 @@ export function mergeRelease(
 		}
 
 		// combine availabilities
-		sourceRelease.availableIn?.forEach((region) => {
-			availableRegions.add(region);
-			excludedRegions.delete(region);
+		new Set(sourceRelease.availableIn).forEach((region) => {
+			(availableRegions[region] ??= []).push(providerName);
+			delete excludedRegions[region];
 		});
-		sourceRelease.excludedFrom?.forEach((region) => {
+		new Set(sourceRelease.excludedFrom).forEach((region) => {
 			// make sure the current region is not available through another provider
-			if (!availableRegions.has(region)) {
-				excludedRegions.add(region);
+			if (!availableRegions[region]) {
+				(excludedRegions[region] ??= []).push(providerName);
 			}
 		});
 	}
@@ -171,10 +169,10 @@ export function mergeRelease(
 	releaseGroupTypes.push(guessTypesForRelease(mergedRelease));
 	mergedRelease.types = mergeTypes(...releaseGroupTypes);
 
-	// assign temporary sets to the merge target
-	if (availableRegions.size) {
-		mergedRelease.availableIn = Array.from(availableRegions);
-		mergedRelease.excludedFrom = Array.from(excludedRegions);
+	const availableRegionCodes = Object.keys(availableRegions);
+	if (availableRegionCodes.length) {
+		mergedRelease.availableIn = availableRegionCodes;
+		mergedRelease.excludedFrom = Object.keys(excludedRegions);
 	}
 
 	// Phase 2: Clone individual properties from their preferred providers
