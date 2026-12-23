@@ -6,10 +6,11 @@ import { pluralWithCount } from '@/utils/plural.ts';
 import { flagEmoji } from '@/utils/regions.ts';
 import { useSignal } from '@preact/signals';
 
-import type { CountryCode } from '@/harmonizer/types.ts';
+import type { CountryCode, ProviderName } from '@/harmonizer/types.ts';
 
-export default function RegionList({ regions, heading, timestamp }: {
+export default function RegionList({ regions, sources, heading, timestamp }: {
 	regions: CountryCode[];
+	sources: Record<CountryCode, ProviderName[]>;
 	heading: string;
 	timestamp?: number;
 }) {
@@ -22,14 +23,14 @@ export default function RegionList({ regions, heading, timestamp }: {
 					<ul>
 						{regions.map((code) => (
 							<li>
-								{flagEmoji(code)} {regionName(code)} ({code})
+								{flagEmoji(code)} {regionName(code)} ({code}) — {sources[code].join(', ')}
 							</li>
 						))}
 					</ul>
 				)
 				: regions.map((code) => (
 					<>
-						<abbr title={regionName(code)}>{flagEmoji(code)}</abbr>
+						<abbr title={`${regionName(code)} — ${sources[code].join(', ')}`}>{flagEmoji(code)}</abbr>
 						{' '}
 					</>
 				))}

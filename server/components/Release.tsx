@@ -101,7 +101,12 @@ export function Release({ release, releaseMap }: { release: MergedHarmonyRelease
 					<tr>
 						<th>Availability</th>
 						<td>
-							<RegionList regions={regions} heading='Available Regions' timestamp={ts} />
+							<RegionList
+								regions={regions}
+								sources={info.regionSources.availableIn}
+								heading='Available Regions'
+								timestamp={ts}
+							/>
 						</td>
 					</tr>
 				)}
@@ -109,7 +114,12 @@ export function Release({ release, releaseMap }: { release: MergedHarmonyRelease
 					<tr>
 						<th>Unavailability</th>
 						<td>
-							<RegionList regions={excludedRegions} heading='Excluded Regions' timestamp={ts} />
+							<RegionList
+								regions={excludedRegions}
+								sources={info.regionSources.excludedFrom}
+								heading='Excluded Regions'
+								timestamp={ts}
+							/>
 						</td>
 					</tr>
 				)}
