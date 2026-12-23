@@ -242,9 +242,8 @@ export class SpotifyReleaseLookup extends ReleaseApiLookup<SpotifyProvider, Albu
 		// Load full details including ISRCs
 		if (this.options.withISRC) {
 			// Anticipate failures after the removal of the `/tracks` API endpoint.
-			// TODO: Update condition to use the timestamp once the endpoint is gone.
 			try {
-				return this.getRawTrackDetails(allTracks);
+				return await this.getRawTrackDetails(allTracks);
 			} catch (error) {
 				this.addMessage(`Failed to load track details, ISRCs will be missing: ${error}`, 'error');
 			}
