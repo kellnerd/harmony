@@ -7,8 +7,8 @@ import { stubProviderLookups, stubTokenRetrieval } from '@/providers/test_stubs.
 import { downloadMode } from '@/utils/fetch_stub.ts';
 import { assert } from 'std/assert/assert.ts';
 import { assertEquals } from 'std/assert/assert_equals.ts';
-import { afterAll, describe } from '@std/testing/bdd';
-import type { Stub } from '@std/testing/mock';
+import { afterAll, describe, it } from '@std/testing/bdd';
+import { type Stub, stub } from '@std/testing/mock';
 import { assertSnapshot } from '@std/testing/snapshot';
 
 import TidalProvider from './mod.ts';
@@ -155,6 +155,36 @@ describe('Tidal provider', () => {
 				await assertSnapshot(ctx, release.info.messages, 'Lookup generates warnings for missing tracks and artist');
 			},
 		}],
+	});
+
+	it('handles an album without a release date (v2 API)', async () => {
+		const provider = new TidalProvider(makeProviderOptions());
+		const queryStub = stub(provider, 'query', <Data>() =>
+			Promise.resolve({
+				content: {
+					data: [{
+						id: '575406009',
+						type: 'albums',
+						attributes: { title: 'Bring Me to Life', numberOfItems: 0 },
+						relationships: {
+							artists: { data: [] },
+							items: { data: [], links: {} },
+							providers: { data: [] },
+						},
+					}],
+					included: [],
+				} as Data,
+				timestamp: 0,
+				isFresh: false,
+			}));
+
+		try {
+			const release = await provider.getRelease(new URL('https://tidal.com/album/575406009'));
+			assertEquals(release.title, 'Bring Me to Life');
+			assertEquals(release.releaseDate, undefined);
+		} finally {
+			queryStub.restore();
+		}
 	});
 
 	afterAll(() => {

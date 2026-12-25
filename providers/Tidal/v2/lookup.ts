@@ -152,7 +152,9 @@ export class TidalV2ReleaseLookup extends ReleaseApiLookup<TidalProvider, Single
 				types: this.provider.getLinkTypesForEntity(),
 			}],
 			media,
-			releaseDate: this.convertReleaseDate(parseHyphenatedDate(attributes.releaseDate)),
+			releaseDate: attributes.releaseDate
+				? this.convertReleaseDate(parseHyphenatedDate(attributes.releaseDate))
+				: undefined,
 			copyright: copyright ? formatCopyrightSymbols(copyright) : undefined,
 			status: 'Official',
 			types,
