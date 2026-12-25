@@ -50,7 +50,7 @@ export type AlbumsAttributes = {
 	duration: string;
 	explicit: boolean;
 	/** Release date in YYYY-MM-DD format */
-	releaseDate: string;
+	releaseDate?: string;
 	/** Copyright text. No longer a plain string since 2025-09-06. */
 	copyright?: string | { text: string };
 	/** Album popularity (ranged in 0.00 ... 1.00). Conditionally visible */
@@ -164,7 +164,7 @@ export type VideosResource = {
 };
 
 export type VideosAttributes = TracksAttributes & {
-	releaseDate: string;
+	releaseDate?: string;
 	imageLinks: MediaLink[];
 };
 
